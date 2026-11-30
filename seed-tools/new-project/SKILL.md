@@ -42,8 +42,8 @@ This skill lives in project-seed at `seed-tools/new-project/SKILL.md` and is sym
   instead of `gh repo clone .`, which refuses a non-empty folder. Never ask the user to delete it.
 - **`direnv version` fails outside a repo** ("No version is set for shim"). direnv comes from
   each repo's `mise.toml`. The real check is `type _direnv_hook`.
-- **You can't see the new repo before the token exists**: it's private. The pull in 1.5 is the
-  check.
+- **You can't see the new repo before the token exists** if it's private. The pull in 1.5 is the
+  check. (A public one you can check with `git ls-remote` right away.)
 - **Your shell doesn't have the direnv hook.** Only the user's Terminal does, so the user runs
   that check.
 
@@ -92,7 +92,10 @@ Keep that Terminal window open: every user command below goes there.
 2. **Repository template:** choose `abettercoach/project-seed`. Leave **Include all branches**
    unchecked.
 3. **Owner:** `abettercoach` · **Repository name:** `<project>` (exactly the folder name)
-4. **Private**
+4. **Private** by default. **Public** is fine if the owner wants it: first ask whether anything
+   private, or anything with an unconfirmed license (fonts, data, vendored code), will go in. If
+   so, keep it private until that's cleared. Private → public later is one click; public →
+   private doesn't undo what was already visible. Whichever they choose, say it in Part 2.
 5. **Create repository**
 
 GitHub copies the seed's files into the new repo as one commit. (It doesn't copy labels,
@@ -106,8 +109,8 @@ in:
 2. **Name:** `<project>-<Mac name>` · **Expiration:** 90 days (say the exact date, and to set a
    calendar reminder) · **Resource owner:** `abettercoach`
 3. **Only select repositories:** `<project>` **and** `project-seed`
-4. **Permissions:** Contents, Issues, Pull requests, Workflows: **Read and write**. Metadata: Read.
-   Nothing else.
+4. **Permissions:** Contents, Issues, Pull requests, Workflows: **Read and write**. Actions and
+   Metadata: Read (Actions lets agents see CI results). Nothing else.
 5. **Generate token**, copy it (GitHub shows it once). If it says *pending approval*, approve it
    in the org's Settings → Personal access tokens → Pending requests.
 
@@ -194,7 +197,7 @@ skip every question it answers:
 git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push -u origin chore/setup-from-seed
 gh pr create --fill
 ```
-The owner reviews and merges it. CI runs `just check`.
+The owner reviews and merges it. CI runs `just check`; check it with `gh pr checks <number>`.
 
 **2.4 GitHub setup** (do it, then list what was created):
 - Milestones: `gh api repos/abettercoach/<project>/milestones -f title="M0: Foundation" -f description="..."`
