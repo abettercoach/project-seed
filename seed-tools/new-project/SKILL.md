@@ -197,7 +197,7 @@ skip every question it answers:
 git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push -u origin chore/setup-from-seed
 gh pr create --fill
 ```
-The owner reviews and merges it. CI runs `just check`; check it with `gh pr checks <number>`.
+The owner reviews and merges it. CI runs `just check`; check it with `gh run list --branch chore/setup-from-seed` (`gh pr checks` needs a commit-status permission the token doesn't have).
 
 **2.4 GitHub setup** (do it, then list what was created):
 - Milestones: `gh api repos/abettercoach/<project>/milestones -f title="M0: Foundation" -f description="..."`
