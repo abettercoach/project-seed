@@ -19,6 +19,9 @@ How we work: `docs/process/working-agreement.md`
    (interfaces, schemas, new dependencies, UX flows, process changes).
 3. Don't push, open or close issues, or change GitHub settings unless the task says to.
 4. **project-seed changes only as a PR**, and never merge one. The owner reviews and merges.
+5. **No AI attribution, anywhere public.** Commits, PRs, issues, comments, changelogs and
+   code are written as the owner's work: no `Co-Authored-By` or `Claude-Session` lines, no
+   "Generated with" notes, no AI signatures. `.claude/settings.json` turns off the automatic ones.
 
 ## Workflow
 - Work is tracked in **GitHub Issues** (milestones = roadmap phases). One issue → one branch

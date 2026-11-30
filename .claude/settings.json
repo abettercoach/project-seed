@@ -7,5 +7,10 @@
       "Read(./.env.*)",
       "Read(./.envrc.local)"
     ]
+  },
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
   }
 }
