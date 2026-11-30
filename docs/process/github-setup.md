@@ -35,6 +35,7 @@ empty, run `direnv allow` (and then `direnv reload` if you just changed the Keyc
      - **Issues:** Read and write (issues, labels, milestones)
      - **Pull requests:** Read and write
      - **Workflows:** Read and write (needed to push changes to `.github/workflows/`)
+     - **Actions:** Read (so agents can see CI results with `gh run list`)
      - **Metadata:** Read (added automatically)
      - Everything else: No access
 3. Click **Generate token** and copy it. GitHub shows it only once.
