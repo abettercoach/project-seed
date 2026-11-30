@@ -55,12 +55,18 @@ If a Claude session is open, quit it and start `claude` again from that terminal
 the new token.
 
 ## Pulling and pushing
-Git borrows the token from `gh` one command at a time, so nothing is saved to git's config:
+Each clone tells git to borrow the token from `gh`. Once per clone, in the repo folder:
 ```
-git -c credential.helper= -c 'credential.helper=!gh auth git-credential' pull    # or push
+git config credential.helper ''
+git config --add credential.helper '!gh auth git-credential'
 ```
-Plain `git pull` asks for a username and password. (`gh auth setup-git` would make it
-automatic, but it changes your global git config.)
+Then plain `git pull` and `git push` work. The setting lives only in this repo's `.git/config`:
+your global git config and other repos don't change, and no token is saved (`gh` reads
+`GH_TOKEN`, which direnv loads in this folder). The first line clears the macOS Keychain helper
+for this repo, so git doesn't ask for a username.
+
+If git asks for a username anyway, the clone is missing those two lines.
+(`gh auth setup-git` would also work, but it changes your global git config.)
 
 ## Rotating
 Make a new token (above, same settings), store it with the same `security ... -U` command, then
