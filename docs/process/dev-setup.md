@@ -38,7 +38,11 @@ packages (the lockfiles). So a fresh machine is these steps, in order.
    cd ~/Documents/Dev/{{PROJECT}}
    mise trust && mise install
    direnv allow
+   git config credential.helper ''
+   git config --add credential.helper '!gh auth git-credential'
    ```
+   The last two lines let plain `git pull` and `git push` use the token, in this repo only
+   (`github-setup.md`, "Pulling and pushing").
 7. **Working with Claude Code:** start `claude` *from inside the repo folder in that terminal*.
    It inherits `GH_TOKEN` from your shell, so it can use `gh` without ever reading the Keychain.
 8. **Install dependencies and check:**

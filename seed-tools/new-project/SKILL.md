@@ -130,16 +130,19 @@ Then this block, as one paste:
 cd ~/Documents/Dev/<project> && \
 git init -q -b main && \
 git remote add origin https://github.com/abettercoach/<project>.git && \
+git config credential.helper '' && \
+git config --add credential.helper '!gh auth git-credential' && \
 GH_TOKEN="$(security find-generic-password -s gh-token-<project> -a "$USER" -w)" \
-  ~/.local/bin/mise x gh@<gh version> -- \
-  git -c credential.helper= -c 'credential.helper=!gh auth git-credential' pull -q origin main && \
+  ~/.local/bin/mise x gh@<gh version> -- git pull -q origin main && \
 git branch -q -u origin/main && \
 mise trust -q && mise install && direnv allow && \
 mise x -- direnv exec . gh repo view --json nameWithOwner -q .nameWithOwner
 ```
-It should end by printing `abettercoach/<project>`. If macOS asks about Keychain access, click
-**Allow** (not *Always Allow*). If the pull fails with 403/404: the token is pending approval,
-lacks the repo, or the repo name doesn't match the folder.
+The two `git config` lines make plain `git pull`/`git push` use the token, in this repo only.
+(Don't give the owner the one-off `-c credential.helper=...` form instead: their next plain
+`git pull` would ask for a username.) It should end by printing `abettercoach/<project>`. If
+macOS asks about Keychain access, click **Allow** (not *Always Allow*). If the pull fails with
+403/404: the token is pending approval, lacks the repo, or the repo name doesn't match the folder.
 
 Then confirm it yourself: `git log --oneline`, `ls -A`.
 
@@ -194,7 +197,7 @@ skip every question it answers:
 
 **2.3 Push and open the PR:**
 ```
-git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push -u origin chore/setup-from-seed
+git push -u origin chore/setup-from-seed
 gh pr create --fill
 ```
 The owner reviews and merges it. CI runs `just check`; check it with `gh run list --branch chore/setup-from-seed` (`gh pr checks` needs a commit-status permission the token doesn't have).
@@ -231,9 +234,10 @@ runs `claude` in `~/Documents/Dev/<project>` and `/new-project`.
 When something in this skill or the seed's process files was wrong or clumsy, fix it in the
 seed, not just for this run:
 1. Clone the seed from GitHub into the scratchpad (never the local `~/Documents/Dev/project-seed`):
-   `git clone https://github.com/abettercoach/project-seed.git` → branch `chore/<short-name>`.
+   `git clone https://github.com/abettercoach/project-seed.git`, then in it the two
+   `git config` lines from 1.5 → branch `chore/<short-name>`.
 2. Make the change, show `git diff`, and get a yes.
-3. Push with the credential-helper pattern above, then
+3. `git push -u origin chore/<short-name>`, then
    `gh pr create -R abettercoach/project-seed --fill`. The token from 1.4 covers project-seed.
 4. **Never merge it.** Tell the owner: once merged, `git pull` in `~/Documents/Dev/project-seed`
    updates this skill (it's a symlink).
@@ -251,7 +255,9 @@ The user does this in the browser and their own Terminal. The seed lives in
    cd ~/Documents/Dev/project-seed
    mise trust && mise install && direnv allow
    git remote add origin https://github.com/abettercoach/project-seed.git
-   git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push -u origin main
+   git config credential.helper ''
+   git config --add credential.helper '!gh auth git-credential'
+   git push -u origin main
    ```
 5. Mark it as a template: repo **Settings** → **General** → check **Template repository**.
 6. Protect `main`: **Settings** → **Rules** → **Rulesets** → **New ruleset** → **New branch
